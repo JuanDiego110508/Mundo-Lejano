@@ -7,12 +7,12 @@ public class Main {
         p1.mostrarInfo();
         p1.accion();
 
-        System.out.println("----------------------------------------");
+        System.out.println("--------------------------------------");
 
         p2.mostrarInfo();
         p2.accion();
 
-        System.out.println("----------------------------------------");
+        System.out.println("--------------------------------------");
 
         p3.mostrarInfo();
         p3.accion();
