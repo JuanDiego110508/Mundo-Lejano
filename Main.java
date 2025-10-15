@@ -1,20 +1,43 @@
+import java.util.Scanner;
+
 public class Main {
     public static void main(String[] args) {
-        Personaje p1 = new Guerrero("Juan", 25, 34);
-        Personaje p2 = new Mago("Merlin", 67, 75);
-        Personaje p3 = new Arquero("Bartolomeo", 52, 48);
+        Scanner scanner = new Scanner(System.in);
 
-        p1.mostrarInfo();
-        p1.accion();
+        System.out.println("Crear personaje. ");
+        System.out.println("Elije el tipo de personaje: ");
+        System.out.println("1. Guerrero ");
+        System.out.println("2. Mago ");
+        System.out.println("3. Arquero ");
+        System.out.println("Opcion: ");
+        int opcion = scanner.nextInt();
+        scanner.nextLine();
 
-        System.out.println("--------------------------------------");
+        System.out.println("Ingrese el nombre del personaje: ");
+        String nombre = scanner.nextLine();
 
-        p2.mostrarInfo();
-        p2.accion();
+        System.out.println("Ingrese la edad del personaje: ");
+        int edad = scanner.nextInt();
 
-        System.out.println("--------------------------------------");
+        System.out.println("Ingrese el nivel del personaje: ");
+        int nivel = scanner.nextInt();
 
-        p3.mostrarInfo();
-        p3.accion();
+        Personaje personaje = null;
+
+        if (opcion == 1) {
+            personaje = new Guerrero(nombre, edad, nivel);
+        } else if(opcion == 2){
+            personaje = new Mago(nombre, edad, nivel);
+        } else if (opcion == 3) {
+            personaje = new Arquero(nombre, edad, nivel);
+        } else {
+            System.out.println("Opcion invalida, no se creo ningun personaje. ");
+        }
+
+        if (personaje != null) {
+            personaje.mostrarInfo();
+            personaje.accion();
+        }
+        scanner.close();
     }
 }
